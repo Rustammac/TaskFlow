@@ -47,7 +47,7 @@
         <span class="stat-icon">◷</span>
         <div>
           <p>Active</p>
-          <strong>{{ tasks().filter(t => !t.completed).length }}</strong>
+          <strong>{{ activeCount() }}</strong>
         </div>
       </article>
 
@@ -55,19 +55,40 @@
         <span class="stat-icon">✓</span>
         <div>
           <p>Completed</p>
-          <strong>{{ tasks().filter(t => t.completed).length }}</strong>
+          <strong>{{ completedCount() }}</strong>
         </div>
       </article>
     </section>
 
     <section class="composer">
       <input
+        #taskInput
         type="text"
         placeholder="Add new task..."
+        aria-label="New task title"
         [value]="newTask()"
-        (input)="newTask.set($any($event.target).value)"
+        (input)="newTask.set(taskInput.value)"
         (keyup.enter)="addTask()"
       />
+
+      <input
+        #dateInput
+        class="date-input"
+        type="date"
+        [value]="newDate()"
+        (input)="setNewDate(dateInput.value)"
+        aria-label="Due date (optional)"
+      />
+
+    <input
+      #timeInput
+      class="time-input"
+      type="time"
+      [value]="newTime()"
+      [disabled]="!newDate()"
+      (input)="newTime.set(timeInput.value)"
+      aria-label="Due time (optional)"
+    />
       <button class="add-button" (click)="addTask()">
         <span>+</span> Add</button>
     </section>
@@ -90,30 +111,90 @@
     </nav>
 
     <section class="task-panel">
-      @for (task of filteredTasks(); track task.id) {
-        <article class="task-row" [class.task-done]="task.completed">
-          <input
-            class="task-checkbox"
-            type="checkbox"
-            [checked]="task.completed"
-            (change)="toggleTask(task.id)"
-            [attr.aria-label]="'Complete: ' + task.title"
-          />
+     @for (task of filteredTasks(); track task.id) {
+  <article class="task-row" [class.task-done]="task.completed">
+    <input
+      class="task-checkbox"
+      type="checkbox"
+      [checked]="task.completed"
+      (change)="toggleTask(task.id)"
+      [attr.aria-label]="'Complete: ' + task.title"
+    />
 
-          <span class="task-title">{{ task.title }}</span>
+    @if (editingId() === task.id) {
+  <div class="edit-form">
+    <input
+      #editInput
+      appAutofocus
+      class="edit-input"
+      type="text"
+      [value]="editTitle()"
+      (input)="editTitle.set(editInput.value)"
+      (keydown.enter)="saveEdit()"
+      (keydown.escape)="cancelEdit()"
+      aria-label="Edit task title"
+    />
 
-          <span class="task-status">
-            {{ task.completed ? 'Done' : 'In the process' }}
-          </span>
+    <input
+      #editDateInput
+      class="date-input"
+      type="date"
+      [value]="editDate()"
+      (input)="setEditDate(editDateInput.value)"
+      (keydown.enter)="saveEdit()"
+      (keydown.escape)="cancelEdit()"
+      aria-label="Edit due date"
+    />
 
-          <button
-            class="delete-button"
-            (click)="removeTask(task.id)"
-            [attr.aria-label]="'Delete: ' + task.title"
-            title="Delete task"
-          >x</button>
-        </article>
-      } @empty {
+    <input
+      #editTimeInput
+      class="time-input"
+      type="time"
+      [value]="editTime()"
+      [disabled]="!editDate()"
+      (input)="editTime.set(editTimeInput.value)"
+      (keydown.enter)="saveEdit()"
+      (keydown.escape)="cancelEdit()"
+      aria-label="Edit due time"
+    />
+
+    <button class="save-button" (click)="saveEdit()">Save</button>
+    <button class="cancel-button" (click)="cancelEdit()">Cancel</button>
+  </div>
+} @else {
+  <div class="task-main">
+    <span class="task-title">{{ task.title }}</span>
+
+      @if (task.dueDate) {
+        <span class="task-due" [class.overdue]="isOverdue(task)">
+          <span aria-hidden="true">📅</span>
+          {{ task.dueDate | date: 'MMM d, y' }}
+          @if (task.dueTime) { · {{ task.dueTime }} }
+          @if (isOverdue(task)) { · Overdue }
+        </span>
+      }
+    </div>
+
+    <span class="task-status">
+      {{ task.completed ? 'Done' : 'In the process' }}
+    </span>
+
+    <button
+      class="edit-button"
+      (click)="startEdit(task)"
+      [attr.aria-label]="'Edit: ' + task.title"
+      title="Edit task"
+    >✎</button>
+
+    <button
+      class="delete-button"
+      (click)="removeTask(task.id)"
+      [attr.aria-label]="'Delete: ' + task.title"
+      title="Delete task"
+    >x</button>
+  }
+  </article>
+} @empty {
         <div class="empty-state">
           <span class="empty-icon">✳</span>
           <h2>Empty list!</h2>

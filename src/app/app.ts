@@ -1,16 +1,22 @@
-import { Component, signal, computed, afterNextRender } from '@angular/core';
+import { Component, signal, computed, effect, afterNextRender } from '@angular/core';
+import { Autofocus } from './autofocus';
+import { DatePipe } from '@angular/common';
 
 interface Task {
   id: number;
   title: string;
   completed: boolean;
+  dueDate?: string;
+  dueTime?: string;
 }
 
 const STORAGE_KEY = 'tasks';
 
+const pad = (n: number) => String(n).padStart(2, '0')
+
 @Component({
   selector: 'my-app',
-  imports: [],
+  imports: [Autofocus, DatePipe],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
@@ -21,7 +27,18 @@ const STORAGE_KEY = 'tasks';
 export class App {
   private nextId = 1;
   tasks = signal<Task[]>(this.loadTasks());
+  activeCount = computed(()=> this.tasks().filter(task => !task.completed).length);
+  completedCount = computed(() => this.tasks().length - this.activeCount())
+
   newTask = signal('');
+  editingId = signal<number | null>(null);
+  editTitle = signal('')
+
+  newDate = signal('');
+  newTime = signal('');
+
+  editDate = signal('');
+  editTime = signal('');
 
   isDarkMode = signal(false);
 
@@ -29,6 +46,9 @@ export class App {
     afterNextRender(()=>{
       const savedTheme = localStorage.getItem('theme');
       this.isDarkMode.set(savedTheme === 'dark')
+    })
+    effect(()=> {
+      this.saveTasks(this.tasks())
     })
   }
 
@@ -52,7 +72,9 @@ export class App {
           task !== null && 
           typeof task.id === 'number' && 
           typeof task.title === 'string' && 
-          typeof task.completed === 'boolean')
+          typeof task.completed === 'boolean' &&
+          (task.dueDate === undefined || typeof task.dueDate === 'string') &&
+          (task.dueTime === undefined || typeof task.dueTime === 'string'))
       ){
         return []
       }
@@ -68,9 +90,9 @@ export class App {
 
 
   // Сохранение задач в LocalStorage
-  private saveTasks(): void {
+  private saveTasks(tasks: Task[]): void {
     try{
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(this.tasks()))
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks))
     } catch(error){
       console.error('Could not save the tasks: ', error)
     }
@@ -88,12 +110,15 @@ export class App {
     const task: Task = {
       id: this.nextId++,
       title,
-      completed: false
+      completed: false,
+      dueDate: this.newDate() || undefined,
+      dueTime: this.newTime() || undefined
     };
 
     this.tasks.update(tasks => [...tasks, task]);
-    this.saveTasks();
     this.newTask.set('');
+    this.newDate.set('')
+    this.newTime.set('')
   }
 
 
@@ -107,7 +132,6 @@ export class App {
       )
     );
 
-    this.saveTasks();
   }
 
 
@@ -117,8 +141,69 @@ export class App {
       tasks.filter(task => task.id !== id)
     );
 
-    this.saveTasks();
+    if(this.editingId() === id){
+      this.cancelEdit();
+    }
+
   }
+  // ------------------------------------------
+
+  startEdit(task: Task): void{
+    this.editingId.set(task.id);
+    this.editTitle.set(task.title);
+    this.editDate.set(task.dueDate ?? '');
+    this.editTime.set(task.dueTime ?? '');
+  }
+
+  saveEdit(): void{
+    const id = this.editingId();
+    const title = this.editTitle().trim();
+    const dueDate = this.editDate() || undefined;
+    const dueTime = this.editTime() || undefined;
+ 
+    if(id === null || !title){
+      return;
+    }
+
+    this.tasks.update(tasks => tasks.map(task => task.id === id ? {...task, title, dueDate, dueTime} : task));
+
+    this.cancelEdit();
+
+    
+  }
+  cancelEdit(): void{
+    this.editingId.set(null);
+    this.editTitle.set('');
+    this.editDate.set('');
+    this.editTime.set('');
+  }
+  // --------------------------------------
+
+  setNewDate(value: string): void{
+    this.newDate.set(value);
+    if(!value){
+      this.newTime.set('')
+    }
+  }
+
+  setEditDate(value: string): void{
+    this.editDate.set(value);
+    if(!value){
+      this.editTime.set('')
+    }
+  }
+
+  isOverdue(task: Task): boolean {
+    if(task.completed || !task.dueDate){
+      return false;
+    }
+
+    const now = new Date();
+    const today = `${now.getFullYear()} - ${pad(now.getMonth() + 1)} - ${pad(now.getDate())}`;
+
+    return task.dueDate < today;
+  }
+
   // --------------------------------------
 
     toggleTheme(): void{

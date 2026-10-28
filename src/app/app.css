@@ -821,3 +821,190 @@ h1 {
   box-shadow: 0 0 24px rgb(52 211 153 / 9%);
 }
 
+/* -------------Edit function style */
+
+/* Edit mode */
+.edit-input {
+  flex: 1 1 200px;
+  min-width: 0;
+  padding: 9px 12px;
+  border: 1px solid #9b73f4;
+  border-radius: 10px;
+  outline: none;
+  color: #25204d;
+  background: white;
+  font: inherit;
+  font-size: 14px;
+  box-shadow: 0 0 0 4px #8b5cf619;
+}
+
+.edit-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 35px;
+  height: 35px;
+  padding: 0;
+  flex-shrink: 0;
+  border: 1px solid #e5dcff;
+  border-radius: 11px;
+  color: #7139dc;
+  background: #f3edff;
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.edit-button:hover {
+  color: white;
+  background: #7a45ea;
+}
+
+.save-button,
+.cancel-button {
+  flex-shrink: 0;
+  padding: 9px 14px;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.save-button {
+  color: white;
+  background: linear-gradient(110deg, #7439ed, #9650f5);
+}
+
+.cancel-button {
+  color: #756b91;
+  background: #efebfa;
+}
+/* -------------------------------- */
+
+/* Date and time inputs */
+.date-input,
+.time-input {
+  flex-shrink: 0;
+  padding: 14px 12px;
+  border: 1px solid #e9e4f7;
+  border-radius: 13px;
+  outline: none;
+  color: #25204d;
+  background: white;
+  font: inherit;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.date-input:focus,
+.time-input:focus {
+  border-color: #9b73f4;
+  box-shadow: 0 0 0 4px #8b5cf619;
+}
+
+.date-input:disabled,
+.time-input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* .composer input sets width: 100%, so we override it for these two */
+.composer .date-input,
+.composer .time-input {
+  width: auto;
+}
+
+/* In the edit form they should match the smaller title input */
+.edit-form {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.edit-form .date-input,
+.edit-form .time-input {
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+/* Task row: title + due date */
+.task-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.task-due {
+  color: #85809c;
+  font-size: 12px;
+}
+
+.task-due.overdue {
+  color: #d6334f;
+  font-weight: 700;
+}
+
+/* Midnight theme */
+.midnight .date-input,
+.midnight .time-input {
+  color: #f0f3ff;
+  background: #0b1322;
+  border-color: #2b3950;
+  color-scheme: dark; /* makes the calendar icon light, so you can see it */
+}
+
+.midnight .date-input:focus,
+.midnight .time-input:focus {
+  border-color: #818cf8;
+  box-shadow: 0 0 0 4px #818cf81c;
+}
+
+.midnight .task-due {
+  color: #91a0ba;
+}
+
+.midnight .task-due.overdue {
+  color: #fda4af;
+}
+
+/* Mobile: date and time share one row under the title */
+@media (max-width: 650px) {
+  .composer .date-input,
+  .composer .time-input {
+    flex: 1 1 0;
+  }
+}
+/* Edit mode: Midnight theme */
+.midnight .edit-input {
+  color: #f0f3ff;
+  background: #0b1322;
+  border-color: #818cf8;
+}
+
+.midnight .edit-button {
+  color: #c4b5fd;
+  background: #302554;
+  border-color: #4a3a80;
+}
+
+.midnight .edit-button:hover {
+  color: #07111f;
+  background: #a5b4fc;
+}
+
+.midnight .save-button {
+  color: #07111f;
+  background: linear-gradient(110deg, #7dd3fc, #a5b4fc);
+}
+
+.midnight .cancel-button {
+  color: #a7b4cc;
+  background: #172236;
+}
