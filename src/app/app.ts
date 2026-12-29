@@ -39,7 +39,7 @@ export class App {
 
   editDate = signal('');
   editTime = signal('');
-
+  today = new Date();
   isDarkMode = signal(false);
 
   constructor(){
@@ -193,6 +193,12 @@ export class App {
     }
   }
 
+  private formatDate(date: Date): string {
+    const now = new Date();
+    return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+
+  }
+
   isOverdue(task: Task): boolean {
     if(task.completed || !task.dueDate){
       return false;
@@ -200,7 +206,6 @@ export class App {
 
     const now = new Date();
     const today = `${now.getFullYear()} - ${pad(now.getMonth() + 1)} - ${pad(now.getDate())}`;
-
     return task.dueDate < today;
   }
 

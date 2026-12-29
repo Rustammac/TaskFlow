@@ -37,17 +37,10 @@ h1 {
   font-size: 20px;
 }
 
-.midnight {
-  color: #e5eaf8;
-  background:
-    radial-gradient(ellipse at 0% 0%, #25204a 0, transparent 38%),
-    radial-gradient(ellipse at 100% 100%, #172c42 0, transparent 34%),
-    #080d19;
-}
+
 
 .midnight .topbar,
 .midnight .hero,
-.midnight .stat-card,
 .midnight .task-panel {
   color: #e5eaf8;
   background: #111a2b;
@@ -60,7 +53,12 @@ h1 {
 }
 
 .midnight .brand-accent {
-  color: #38bdf8;
+  color: var(--accent);
+}
+
+/* на светлом акценте белая галочка плохо видна */
+.midnight .brand-icon {
+  color: #07111f;
 }
 
 .midnight .theme-toggle {
@@ -69,53 +67,8 @@ h1 {
   border-color: #29445e;
 }
 
-.midnight .hero {
-  background: linear-gradient(120deg, #111a2b 25%, #1a2040 100%);
-}
-
-.midnight .eyebrow {
-  color: #c4b5fd;
-  background: #2a2250;
-}
-
-.midnight .hero h1 span {
-  background: linear-gradient(90deg, #818cf8, #38bdf8, #c084fc);
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.midnight .hero-copy p,
 .midnight .stat-card p {
   color: #9aa9c4;
-}
-
-.midnight .hero-art {
-  background: linear-gradient(145deg, #29345a, #44326e);
-}
-
-.midnight .art-check {
-  color: #7c8cff;
-  background: #172239;
-  border-color: #3c4770;
-}
-
-.midnight .art-lines {
-  color: #8493d7;
-}
-
-.midnight .stat-total .stat-icon {
-  color: #c4b5fd;
-  background: #302554;
-}
-
-.midnight .stat-active .stat-icon {
-  color: #fbbf64;
-  background: #3a2d26;
-}
-
-.midnight .stat-done .stat-icon {
-  color: #6ee7b7;
-  background: #173c38;
 }
 
 .midnight .composer input {
@@ -137,7 +90,7 @@ h1 {
 
 .midnight .add-button {
   color: #07111f;
-  background: linear-gradient(110deg, #7dd3fc, #a5b4fc);
+  background: var(--accent);
 }
 
 .midnight .filters button {
@@ -147,8 +100,7 @@ h1 {
 
 .midnight .filters button.active {
   color: #07111f;
-  background: linear-gradient(110deg, #7dd3fc, #a5b4fc);
-  box-shadow: 0 6px 20px #38bdf81c;
+  background: var(--accent);
 }
 
 .midnight .task-row {
@@ -202,22 +154,18 @@ h1 {
   width: 100%;
   min-height: 100vh;
   color: #e8edff;
-  background-color: #080d19;
-  background-image:
-    radial-gradient(
-      ellipse at 8% 5%,
-      rgb(109 72 205 / 18%),
-      transparent 38%
-    ),
-    radial-gradient(
-      ellipse at 95% 45%,
-      rgb(31 126 190 / 12%),
-      transparent 35%
-    ),
-    linear-gradient(145deg, #080d19 0%, #0b1221 55%, #0a1020 100%);
-  background-attachment: fixed;
+  background-color: #0b0f19;
+
 }
 
+
+.app-shell {
+  --accent: #3451b2;   /* чернильно-синий */
+}
+
+.app-shell.midnight {
+  --accent: #9db0ff;   /* светлее, для тёмной темы */
+}
 
 :host {
   display: block;
@@ -228,10 +176,7 @@ h1 {
 .app-shell {
   min-height: 100vh;
   padding: 24px;
-  background:
-    radial-gradient(ellipse at 0% 0%, #eee4ff 0, transparent 36%),
-    radial-gradient(ellipse at 100% 100%, #ffe9db 0, transparent 32%),
-    #f8f7ff;
+  background: #f6f7f9;
 }
 
 .topbar,
@@ -248,7 +193,6 @@ h1 {
   background: #ffffffd9;
   border: 1px solid #eae5ff;
   border-radius: 22px;
-  box-shadow: 0 8px 32px #3820780a;
 }
 
 .brand {
@@ -263,7 +207,7 @@ h1 {
 }
 
 .brand-accent {
-  color: #783df0;
+  color: var(--accent);
 }
 
 .brand-icon {
@@ -274,8 +218,7 @@ h1 {
   border-radius: 12px;
   color: white;
   font-size: 23px;
-  background: linear-gradient(135deg, #5125d8, #a54cf5 65%, #ff963f);
-  box-shadow: 0 5px 14px #783df033;
+  background: var(--accent);
 }
 
 .topbar-label {
@@ -291,140 +234,55 @@ h1 {
 
 .hero {
   display: flex;
-  min-height: 240px;
   align-items: center;
-  justify-content: space-between;
-  gap: 24px;
   padding: 32px 38px;
-  overflow: hidden;
-  border-radius: 28px;
-  background: linear-gradient(120deg, #ffffff 30%, #f0eaff 100%);
+  border-radius: 24px;
   border: 1px solid #e9e1ff;
 }
 
-.eyebrow {
-  display: inline-block;
-  padding: 8px 12px;
-  border-radius: 30px;
-  color: #7139dc;
-  background: #eee5ff;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 1px;
-}
 
 .hero h1 {
-  margin: 18px 0 12px;
+  margin: 0px;
   font-size: clamp(38px, 6vw, 58px);
   line-height: 1.02;
   letter-spacing: -2.5px;
 }
 
-.hero h1 span {
-  color: #8845ef;
-  background: linear-gradient(90deg, #7439ef, #f47c9a, #ff983e);
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.hero-copy p {
-  max-width: 390px;
-  color: #77718f;
-  line-height: 1.7;
-}
-
-.hero-art {
-  position: relative;
-  display: grid;
-  width: 190px;
-  min-width: 150px;
-  height: 170px;
-  place-items: center;
-  border-radius: 38% 62% 55% 45%;
-  background: linear-gradient(145deg, #e2d2ff, #bba0ff);
-  transform: rotate(-5deg);
-}
-
-.art-check {
-  display: grid;
-  width: 85px;
-  height: 105px;
-  place-items: center;
-  border: 5px solid white;
-  border-radius: 16px;
-  color: #7943e8;
-  background: #fff;
-  font-size: 50px;
-  box-shadow: 0 12px 25px #5833a426;
-}
-
-.art-lines {
-  position: absolute;
-  right: 18px;
-  bottom: 34px;
-  color: #b5a0e8;
-  font-size: 12px;
-  line-height: 2;
-}
-
-.art-spark,
-.art-star {
-  position: absolute;
-  color: #ff963f;
-  font-size: 34px;
-}
-
-.art-spark {
-  top: 5px;
-  right: 18px;
-}
-
-.art-star {
-  bottom: 7px;
-  left: 12px;
-}
-
 .stats {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
   margin: 24px 0;
+}
+
+.stats progress{
+  width: 100%;
+  height: 8px;
+  border-radius: 5px;
+  background-color: #e9e1ff;
+  appearance: none;
+}
+
+.stats progress::-webkit-progress-bar {
+  background: #e9e1ff;   /* дорожка */
+  border-radius: 5px;
+}
+
+.stats progress::-webkit-progress-value {
+  background: var(--accent);  /* заполнение */
+  border-radius: 5px;
+}
+
+/* дорожка в тёмной теме */
+.midnight .stats progress,
+.midnight .stats progress::-webkit-progress-bar {
+  background: #26344b;
 }
 
 .stat-card {
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 20px;
-  border: 1px solid #ebe7f7;
-  border-radius: 20px;
-  background: #ffffffd9;
-  box-shadow: 0 8px 24px #34206008;
-}
-
-.stat-icon {
-  display: grid;
-  width: 44px;
-  height: 44px;
-  flex-shrink: 0;
-  place-items: center;
-  border-radius: 14px;
-  font-size: 22px;
-}
-
-.stat-total .stat-icon {
-  color: #783df0;
-  background: #eee5ff;
-}
-
-.stat-active .stat-icon {
-  color: #e8870b;
-  background: #fff0d4;
-}
-
-.stat-done .stat-icon {
-  color: #0a9b71;
-  background: #d9f8e9;
 }
 
 .stat-card p {
@@ -442,11 +300,7 @@ h1 {
   display: flex;
   align-items: center;
   gap: 12px;
-  /* padding: 12px; */
-  /* border: 1px solid #e9e2fa; */
   border-radius: 20px;
-  /* background: white;  
-  box-shadow: 0 10px 28px #3420600a; */
 }
 
 .composer input {
@@ -479,7 +333,7 @@ h1 {
   padding: 14px 20px;
   border-radius: 13px;
   color: white;
-  background: linear-gradient(110deg, #7439ed, #9650f5);
+  background: var(--accent);
   font: inherit;
   font-weight: 700;
   cursor: pointer;
@@ -493,7 +347,6 @@ h1 {
 
 .add-button:hover {
   transform: translateY(-1px);
-  box-shadow: 0 7px 18px #783df03d;
 }
 
 .filters {
@@ -522,8 +375,7 @@ h1 {
 
 .filters button.active {
   color: white;
-  background: linear-gradient(110deg, #7439ed, #9852f4);
-  box-shadow: 0 6px 16px #783df029;
+  background: var(--accent);
 }
 
 .task-panel {
@@ -531,7 +383,6 @@ h1 {
   border: 1px solid #e9e4f7;
   border-radius: 22px;
   background: #ffffffd9;
-  box-shadow: 0 12px 30px #34206008;
 }
 
 .task-row {
@@ -556,7 +407,7 @@ h1 {
   width: 20px;
   height: 20px;
   flex-shrink: 0;
-  accent-color: #8043ee;
+  accent-color: var(--accent);
   cursor: pointer;
 }
 
@@ -671,41 +522,16 @@ h1 {
     padding: 25px 20px;
   }
 
-  .hero-art {
-    width: 105px;
-    min-width: 105px;
-    height: 120px;
-  }
-
-  .art-check {
-    width: 58px;
-    height: 75px;
-    font-size: 34px;
-  }
-
-  .art-lines {
-    right: 5px;
-    bottom: 18px;
-    font-size: 8px;
-  }
-
+ 
   .hero h1 {
     font-size: clamp(32px, 8vw, 44px);
     letter-spacing: -1.5px;
-  }
-
-  .hero-copy p {
-    font-size: 13px;
   }
 
   .stats {
     grid-template-columns: 1fr;
     gap: 10px;
     margin: 16px 0;
-  }
-
-  .stat-card {
-    padding: 14px 16px;
   }
 
   .stat-card strong {
@@ -767,60 +593,6 @@ h1 {
 
 
 
-/* MIDNIGHT — luminous statistics icons */
-.midnight .stat-total .stat-icon {
-  color: #c4b5fd;
-  background: linear-gradient(145deg, #38265f, #241b43);
-  border: 1px solid #7650da;
-  box-shadow:
-    0 0 8px rgb(139 92 246 / 28%),
-    0 0 22px rgb(139 92 246 / 12%),
-    inset 0 1px 0 rgb(255 255 255 / 10%);
-}
-
-.midnight .stat-active .stat-icon {
-  color: #fcd28b;
-  background: linear-gradient(145deg, #49301b, #302115);
-  border: 1px solid #b77a32;
-  box-shadow:
-    0 0 8px rgb(245 158 11 / 24%),
-    0 0 22px rgb(245 158 11 / 10%),
-    inset 0 1px 0 rgb(255 255 255 / 10%);
-}
-
-.midnight .stat-done .stat-icon {
-  color: #86efc1;
-  background: linear-gradient(145deg, #17463b, #12332f);
-  border: 1px solid #278c73;
-  box-shadow:
-    0 0 8px rgb(52 211 153 / 24%),
-    0 0 22px rgb(52 211 153 / 10%),
-    inset 0 1px 0 rgb(255 255 255 / 10%);
-}
-
-/* A subtle glow on hover */
-.midnight .stat-card {
-  transition:
-    border-color 0.25s ease,
-    box-shadow 0.25s ease,
-    transform 0.25s ease;
-}
-
-.midnight .stat-total:hover {
-  border-color: #7650da;
-  box-shadow: 0 0 24px rgb(139 92 246 / 10%);
-}
-
-.midnight .stat-active:hover {
-  border-color: #b77a32;
-  box-shadow: 0 0 24px rgb(245 158 11 / 9%);
-}
-
-.midnight .stat-done:hover {
-  border-color: #278c73;
-  box-shadow: 0 0 24px rgb(52 211 153 / 9%);
-}
-
 /* -------------Edit function style */
 
 /* Edit mode */
@@ -874,7 +646,7 @@ h1 {
 
 .save-button {
   color: white;
-  background: linear-gradient(110deg, #7439ed, #9650f5);
+  background: var(--accent);
 }
 
 .cancel-button {
@@ -1001,7 +773,7 @@ h1 {
 
 .midnight .save-button {
   color: #07111f;
-  background: linear-gradient(110deg, #7dd3fc, #a5b4fc);
+  background: var(--accent);
 }
 
 .midnight .cancel-button {

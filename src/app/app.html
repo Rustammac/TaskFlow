@@ -22,21 +22,13 @@
   <main class="main-content">
     <section class="hero">
       <div class="hero-copy">
-        <span class="eyebrow">Your day, Your way</span>
-        <h1>Plan less.<br />Do <span>more.</span></h1>
-        <p>Small steps today lead to great things tomorrow.</p>
+        <h1>{{today | date:'EEEE, MMMM, d'}}</h1>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <span class="art-spark">✳</span>
-        <span class="art-check">✓</span>
-        <span class="art-lines">━━━━<br />━━━━<br />━━━━</span>
-        <span class="art-star">✦</span>
-      </div>
+      
     </section>
 
     <section class="stats">
       <article class="stat-card stat-total">
-        <span class="stat-icon">▤</span>
         <div>
           <p>Total tasks</p>
           <strong>{{ tasks().length }}</strong>
@@ -44,7 +36,6 @@
       </article>
 
       <article class="stat-card stat-active">
-        <span class="stat-icon">◷</span>
         <div>
           <p>Active</p>
           <strong>{{ activeCount() }}</strong>
@@ -52,12 +43,12 @@
       </article>
 
       <article class="stat-card stat-done">
-        <span class="stat-icon">✓</span>
         <div>
           <p>Completed</p>
           <strong>{{ completedCount() }}</strong>
         </div>
       </article>
+      <progress [value]="completedCount()" [max]="tasks().length"></progress>
     </section>
 
     <section class="composer">
