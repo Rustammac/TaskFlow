@@ -1,782 +1,351 @@
-*, 
-*::before, 
-*::after{
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-h1 {
-  font-size: 40px;
-}
-
-  button {
-    padding: 10px 20px;
-    cursor: pointer;
-    border: none;
-  }
-
-
-/* Theme switch button */
-.theme-toggle {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding: 10px 15px;
-  border: 1px solid #e5dcff;
-  border-radius: 12px;
-  color: #7139dc;
-  background: #f3edff;
-  font: inherit;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background 0.25s, color 0.25s, border-color 0.25s;
-}
-
-.theme-toggle span {
-  font-size: 20px;
-}
-
-
-
-.midnight .topbar,
-.midnight .hero,
-.midnight .task-panel {
-  color: #e5eaf8;
-  background: #111a2b;
-  border-color: #26344b;
-  box-shadow: 0 12px 35px #00000020;
-}
-
-.midnight .brand {
-  color: #f0f3ff;
-}
-
-.midnight .brand-accent {
-  color: var(--accent);
-}
-
-/* на светлом акценте белая галочка плохо видна */
-.midnight .brand-icon {
-  color: #07111f;
-}
-
-.midnight .theme-toggle {
-  color: #7dd3fc;
-  background: #17283c;
-  border-color: #29445e;
-}
-
-.midnight .stat-card p {
-  color: #9aa9c4;
-}
-
-.midnight .composer input {
-  color: #f0f3ff;
-  background: #0b1322;
-  border-color: #2b3950;
-}
-.midnight .composer{
-  background-color: transparent;
-}
-.midnight .composer input::placeholder {
-  color: #7887a3;
-}
-
-.midnight .composer input:focus {
-  border-color: #818cf8;
-  box-shadow: 0 0 0 4px #818cf81c;
-}
-
-.midnight .add-button {
-  color: #07111f;
-  background: var(--accent);
-}
-
-.midnight .filters button {
-  color: #a7b4cc;
-  background: #172236;
-}
-
-.midnight .filters button.active {
-  color: #07111f;
-  background: var(--accent);
-}
-
-.midnight .task-row {
-  border-bottom-color: #263247;
-}
-
-.midnight .task-row:hover {
-  background: #19263a;
-}
-
-.midnight .task-title {
-  color: #e5eaf8;
-}
-
-.midnight .task-done .task-title {
-  color: #8491a8;
-}
-
-.midnight .task-status {
-  color: #c4b5fd;
-  background: #302554;
-}
-
-.midnight .task-done .task-status {
-  color: #6ee7b7;
-  background: #173c38;
-}
-
-.midnight .delete-button {
-  color: #fda4af;
-  background: #321e30;
-  border-color: #553044;
-}
-
-.midnight .delete-button:hover {
-  color: white;
-  background: #be4565;
-}
-
-.midnight .empty-state p,
-.midnight .app-footer {
-  color: #91a0ba;
-}
-
-
-
-/* MIDNIGHT — full-page background */
-.app-shell.midnight {
-  position: relative;
-  isolation: isolate;
-  width: 100%;
-  min-height: 100vh;
-  color: #e8edff;
-  background-color: #0b0f19;
-
-}
-
-
-.app-shell {
-  --accent: #3451b2;   /* чернильно-синий */
-}
-
-.app-shell.midnight {
-  --accent: #9db0ff;   /* светлее, для тёмной темы */
-}
-
-:host {
-  display: block;
-  min-height: 100vh;
-  color: #25204d;
-  font-family: Inter, "Segoe UI", sans-serif;
-}
-.app-shell {
-  min-height: 100vh;
-  padding: 24px;
-  background: #f6f7f9;
-}
-
-.topbar,
-.main-content {
-  width: min(100%, 1000px);
+/* Цвета и базовые стили лежат в src/styles.css */
+.page {
+  width: min(100%, 720px);
   margin-inline: auto;
 }
 
+/* ---------- Шапка ---------- */
 .topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 20px 28px;
-  background: #ffffffd9;
-  border: 1px solid #eae5ff;
-  border-radius: 22px;
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
-  color: #25204d;
-  font-size: 25px;
-  font-weight: 800;
+  gap: 8px;
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 600;
   text-decoration: none;
-  letter-spacing: -1px;
 }
 
-.brand-accent {
-  color: var(--accent);
-}
-
-.brand-icon {
+.brand-mark {
   display: grid;
-  width: 38px;
-  height: 38px;
   place-items: center;
-  border-radius: 12px;
-  color: white;
-  font-size: 23px;
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  color: var(--on-accent);
   background: var(--accent);
 }
 
-.topbar-label {
-  color: #81769e;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
+.theme-toggle {
+  border-color: var(--line);
+  color: var(--text-2);
 }
 
-.main-content {
-  padding: 36px 0;
+/* ---------- Сегодня ---------- */
+.day {
+  padding: 48px 0 32px;
 }
 
-.hero {
-  display: flex;
-  align-items: center;
-  padding: 32px 38px;
-  border-radius: 24px;
-  border: 1px solid #e9e1ff;
+.day-weekday {
+  color: var(--muted);
 }
 
-
-.hero h1 {
-  margin: 0px;
-  font-size: clamp(38px, 6vw, 58px);
-  line-height: 1.02;
-  letter-spacing: -2.5px;
+h1 {
+  margin: 4px 0 24px;
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 56px;
+  letter-spacing: -0.02em;
 }
 
-.stats {
+.day-summary {
+  margin-bottom: 8px;
+  color: var(--text-2);
+}
+
+.day-summary strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+progress {
+  display: block;
+  width: 100%;
+  height: 4px;
+  overflow: hidden;
+  appearance: none;
+  border: 0;
+  border-radius: 2px;
+  background: var(--line);
+}
+
+/* цвет дорожки уже задан на самом progress */
+progress::-webkit-progress-bar {
+  background: transparent;
+}
+
+progress::-webkit-progress-value {
+  background: var(--accent);
+}
+
+progress::-moz-progress-bar {
+  background: var(--accent);
+}
+
+/* ---------- Новая задача ---------- */
+.composer,
+.task-panel {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.composer:focus-within {
+  border-color: var(--accent);
+}
+
+.composer-title {
+  width: 100%;
+  height: 52px;
+  padding: 0 16px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  outline: none;
+  background: transparent;
+  font-size: 16px;
+}
+
+.composer-title::placeholder {
+  color: var(--muted);
+}
+
+.composer-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 32px;
-  margin: 24px 0;
+  gap: 8px;
+  padding: 8px;
 }
 
-.stats progress{
-  width: 100%;
-  height: 8px;
-  border-radius: 5px;
-  background-color: #e9e1ff;
-  appearance: none;
-}
-
-.stats progress::-webkit-progress-bar {
-  background: #e9e1ff;   /* дорожка */
-  border-radius: 5px;
-}
-
-.stats progress::-webkit-progress-value {
-  background: var(--accent);  /* заполнение */
-  border-radius: 5px;
-}
-
-/* дорожка в тёмной теме */
-.midnight .stats progress,
-.midnight .stats progress::-webkit-progress-bar {
-  background: #26344b;
-}
-
-.stat-card {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.stat-card p {
-  margin: 0 0 6px;
-  color: #85809c;
-  font-size: 12px;
-}
-
-.stat-card strong {
-  font-size: 27px;
-  letter-spacing: -1px;
-}
-
-.composer {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  border-radius: 20px;
-}
-
-.composer input {
-  width: 100%;
+.field {
   min-width: 0;
-  padding: 14px 12px;
-  border: 1px solid #e9e4f7;
-  border-radius: 13px;
-  outline: none;
-  color: #25204d;
-  font: inherit;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: var(--text-2);
+  background: var(--raised);
 }
 
-.composer input:focus {
-  border-color: #9b73f4;
-  box-shadow: 0 0 0 4px #8b5cf619;
+.field:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
-.composer input::placeholder {
-  color: #aaa4bd;
-}
-
-.add-button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  flex-shrink: 0;
-  padding: 14px 20px;
-  border-radius: 13px;
-  color: white;
+.primary {
+  margin-left: auto;
+  color: var(--on-accent);
   background: var(--accent);
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
-  transition: transform 0.2s, box-shadow 0.2s;
+  font-weight: 500;
 }
 
-.add-button span {
-  font-size: 20px;
-  line-height: 1;
+.primary:hover {
+  background: color-mix(in srgb, var(--accent) 88%, var(--text));
 }
 
-.add-button:hover {
-  transform: translateY(-1px);
-}
-
+/* ---------- Фильтры ---------- */
 .filters {
   display: flex;
-  gap: 10px;
-  margin: 22px 0 16px;
+  gap: 4px;
+  margin: 32px 0 12px;
 }
 
 .filters button {
-  flex: 1;
-  padding: 13px 16px;
-  border: 1px solid transparent;
-  border-radius: 13px;
-  color: #756b91;
-  background: #efebfa;
-  font: inherit;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background 0.2s, color 0.2s, transform 0.2s;
+  color: var(--text-2);
 }
 
 .filters button:hover {
-  transform: translateY(-1px);
+  background: var(--raised);
 }
 
 .filters button.active {
-  color: white;
-  background: var(--accent);
+  border-color: var(--line);
+  color: var(--text);
+  background: var(--raised);
+  font-weight: 500;
 }
 
+.filters span {
+  color: var(--muted);
+  font: 400 12px/16px 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+/* ---------- Список: даты на полях, как в ежедневнике ---------- */
 .task-panel {
-  padding: 12px;
-  border: 1px solid #e9e4f7;
-  border-radius: 22px;
-  background: #ffffffd9;
+  overflow: hidden;
 }
 
 .task-row {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 17px 14px;
-  border-bottom: 1px solid #f0edf7;
-  border-radius: 12px;
-  transition: background 0.2s;
+  gap: 12px;
+  min-height: 56px;
+  padding: 0 12px 0 16px;
+  transition: background-color 140ms;
 }
 
-.task-row:last-child {
-  border-bottom-color: transparent;
+.task-row + .task-row {
+  border-top: 1px solid var(--line);
 }
 
 .task-row:hover {
-  background: #f8f5ff;
+  background: color-mix(in srgb, var(--raised) 60%, var(--card));
 }
 
 .task-checkbox {
-  width: 20px;
-  height: 20px;
-  flex-shrink: 0;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
   accent-color: var(--accent);
   cursor: pointer;
+}
+
+.task-when {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  justify-content: center;
+  align-self: stretch;
+  width: 64px;
+  padding: 8px 0;
+  border-right: 1px solid var(--line-strong);
+  color: var(--text-2);
+  font: 400 12px/16px 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+.sub {
+  color: var(--muted);
+}
+
+.task-when.overdue,
+.task-when.overdue .sub {
+  color: var(--danger);
 }
 
 .task-title {
   flex: 1;
   min-width: 0;
+  padding: 12px 0;
   overflow-wrap: anywhere;
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 15px;
 }
 
 .task-done .task-title {
-  color: #aaa4bb;
+  color: var(--muted);
   text-decoration: line-through;
 }
 
-.task-status {
-  padding: 6px 10px;
-  border-radius: 20px;
-  color: #7943e8;
-  background: #f0e9ff;
-  font-size: 10px;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.task-done .task-status {
-  color: #0a926c;
-  background: #def8eb;
-}
-
-.delete-button {
+.task-actions {
   display: flex;
-  justify-content: center;
-  align-items: center;
-  box-sizing: border-box;
+  gap: 4px;
+}
+
+.icon-button {
+  width: 32px;
   padding: 0;
-  width: 35px;
-  height: 35px;
-  flex-shrink: 0;
-  border: 1px solid #ffe1e5;
-  border-radius: 11px;
-  color: #e55b70;
-  background: #fff7f8;
-  font-size: 22px;
-  cursor: pointer;
-  transition: background 0.2s, color 0.2s;
-  line-height: 1;
+  color: var(--muted);
+}
+
+.icon-button:hover {
+  color: var(--text);
+  background: var(--line);
 }
 
 .delete-button:hover {
-  color: white;
-  background: #e95770;
+  color: var(--danger);
 }
 
-.empty-state {
-  padding: 45px 15px;
-  text-align: center;
-}
-
-.empty-icon {
-  color: #8d4af1;
-  font-size: 42px;
-}
-
-.empty-state h2 {
-  margin: 14px 0 8px;
-  font-size: 22px;
-}
-
-.empty-state p {
-  color: #85809c;
-  font-size: 13px;
-  line-height: 1.6;
-}
-
-.app-footer {
-  padding: 25px 0 5px;
-  color: #9790ac;
-  text-align: center;
-  font-size: 12px;
-}
-
-.app-footer span {
-  color: #f0809d;
-}
-
-@media (max-width: 650px) {
-  .app-shell {
-    padding: 12px;
-  }
-
-  .topbar {
-    padding: 16px;
-    border-radius: 17px;
-  }
-
-  .brand {
-    font-size: 22px;
-  }
-
-  .topbar-label {
-    display: none;
-  }
-
-  .main-content {
-    padding: 20px 0;
-  }
-
-  .hero {
-    min-height: auto;
-    padding: 25px 20px;
-  }
-
- 
-  .hero h1 {
-    font-size: clamp(32px, 8vw, 44px);
-    letter-spacing: -1.5px;
-  }
-
-  .stats {
-    grid-template-columns: 1fr;
-    gap: 10px;
-    margin: 16px 0;
-  }
-
-  .stat-card strong {
-    font-size: 23px;
-  }
-
-  .composer {
-    flex-wrap: wrap;
-  }
-
-  .composer-plus {
-    display: none;
-  }
-
-  .composer input {
-    flex: 1 1 100%;
-  }
-
-  .add-button {
-    width: 100%;
-  }
-
-  .filters {
-    gap: 6px;
-  }
-
-  .filters button {
-    padding: 11px 5px;
-    font-size: 12px;
-  }
-
-  .task-panel {
-    padding: 7px;
-  }
-
-  .task-row {
-    gap: 9px;
-    padding: 14px 7px;
-  }
-
-  .task-title {
-    font-size: 13px;
-  }
-
-  .task-status {
-    display: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-  }
-}
-
-
-
-/* -------------Edit function style */
-
-/* Edit mode */
-.edit-input {
-  flex: 1 1 200px;
-  min-width: 0;
-  padding: 9px 12px;
-  border: 1px solid #9b73f4;
-  border-radius: 10px;
-  outline: none;
-  color: #25204d;
-  background: white;
-  font: inherit;
-  font-size: 14px;
-  box-shadow: 0 0 0 4px #8b5cf619;
-}
-
-.edit-button {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 35px;
-  height: 35px;
-  padding: 0;
-  flex-shrink: 0;
-  border: 1px solid #e5dcff;
-  border-radius: 11px;
-  color: #7139dc;
-  background: #f3edff;
-  font-size: 17px;
-  line-height: 1;
-  cursor: pointer;
-  transition: background 0.2s, color 0.2s;
-}
-
-.edit-button:hover {
-  color: white;
-  background: #7a45ea;
-}
-
-.save-button,
-.cancel-button {
-  flex-shrink: 0;
-  padding: 9px 14px;
-  border-radius: 10px;
-  font: inherit;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.save-button {
-  color: white;
-  background: var(--accent);
-}
-
-.cancel-button {
-  color: #756b91;
-  background: #efebfa;
-}
-/* -------------------------------- */
-
-/* Date and time inputs */
-.date-input,
-.time-input {
-  flex-shrink: 0;
-  padding: 14px 12px;
-  border: 1px solid #e9e4f7;
-  border-radius: 13px;
-  outline: none;
-  color: #25204d;
-  background: white;
-  font: inherit;
-  transition: border-color 0.2s, box-shadow 0.2s;
-}
-
-.date-input:focus,
-.time-input:focus {
-  border-color: #9b73f4;
-  box-shadow: 0 0 0 4px #8b5cf619;
-}
-
-.date-input:disabled,
-.time-input:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-/* .composer input sets width: 100%, so we override it for these two */
-.composer .date-input,
-.composer .time-input {
-  width: auto;
-}
-
-/* In the edit form they should match the smaller title input */
+/* ---------- Редактирование ---------- */
 .edit-form {
   display: flex;
   flex: 1;
   flex-wrap: wrap;
-  align-items: center;
   gap: 8px;
   min-width: 0;
+  padding: 12px 0;
 }
 
-.edit-form .date-input,
-.edit-form .time-input {
-  padding: 9px 12px;
-  border-radius: 10px;
-  font-size: 14px;
-}
-
-/* Task row: title + due date */
-.task-main {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 4px;
+.edit-input {
+  flex: 1 1 100%;
   min-width: 0;
+  height: 36px;
+  padding: 0 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--card);
 }
 
-.task-due {
-  color: #85809c;
-  font-size: 12px;
+.cancel-button {
+  border-color: var(--line);
+  color: var(--text-2);
 }
 
-.task-due.overdue {
-  color: #d6334f;
-  font-weight: 700;
+.save-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
-/* Midnight theme */
-.midnight .date-input,
-.midnight .time-input {
-  color: #f0f3ff;
-  background: #0b1322;
-  border-color: #2b3950;
-  color-scheme: dark; /* makes the calendar icon light, so you can see it */
+/* ---------- Пустой список ---------- */
+.empty-state {
+  padding: 48px 16px;
+  color: var(--muted);
+  text-align: center;
 }
 
-.midnight .date-input:focus,
-.midnight .time-input:focus {
-  border-color: #818cf8;
-  box-shadow: 0 0 0 4px #818cf81c;
+.empty-state h2 {
+  margin: 12px 0 4px;
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 500;
 }
 
-.midnight .task-due {
-  color: #91a0ba;
-}
+/* ---------- Телефон ---------- */
+@media (max-width: 560px) {
+  .app-shell {
+    padding: 16px 16px 48px;
+  }
 
-.midnight .task-due.overdue {
-  color: #fda4af;
-}
+  .day {
+    padding: 32px 0 24px;
+  }
 
-/* Mobile: date and time share one row under the title */
-@media (max-width: 650px) {
-  .composer .date-input,
-  .composer .time-input {
+  h1 {
+    font-size: 36px;
+    line-height: 44px;
+  }
+
+  .composer-row .field {
     flex: 1 1 0;
+    height: 40px;
+  }
+
+  .add-button {
+    flex: 1 1 100%;
+    height: 40px;
+  }
+
+  .filters button {
+    flex: 1;
+    padding: 0 4px;
+  }
+
+  .task-row {
+    gap: 8px;
+    padding: 0 8px 0 12px;
+  }
+
+  .task-when {
+    width: 56px;
   }
 }
-/* Edit mode: Midnight theme */
-.midnight .edit-input {
-  color: #f0f3ff;
-  background: #0b1322;
-  border-color: #818cf8;
-}
 
-.midnight .edit-button {
-  color: #c4b5fd;
-  background: #302554;
-  border-color: #4a3a80;
-}
-
-.midnight .edit-button:hover {
-  color: #07111f;
-  background: #a5b4fc;
-}
-
-.midnight .save-button {
-  color: #07111f;
-  background: var(--accent);
-}
-
-.midnight .cancel-button {
-  color: #a7b4cc;
-  background: #172236;
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01ms !important;
+  }
 }

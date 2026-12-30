@@ -1,201 +1,232 @@
-
 <div class="app-shell" [class.midnight]="isDarkMode()">
-
-  <header class="topbar">
-    <a class="brand" href="#!" aria-label="TaskFlow home">
-      <span class="brand-icon">✓</span>
-      <span>Task<span class="brand-accent">Flow</span></span>
-    </a>
-    <span class="topbar-label">YOUR SPACE TO GROW ✦</span>
-    
-  <button
-    class="theme-toggle"
-    (click)="toggleTheme()"
-    [attr.aria-label]="isDarkMode() ? 'Включить светлую тему' : 'Включить тёмную тему'"
-  >
-    <span>{{ isDarkMode() ? '☀' : '☾' }}</span>
-    {{ isDarkMode() ? 'Creative' : 'Midnight' }}
-  </button>
-
-  </header>
-
-  <main class="main-content">
-    <section class="hero">
-      <div class="hero-copy">
-        <h1>{{today | date:'EEEE, MMMM, d'}}</h1>
-      </div>
-      
-    </section>
-
-    <section class="stats">
-      <article class="stat-card stat-total">
-        <div>
-          <p>Total tasks</p>
-          <strong>{{ tasks().length }}</strong>
-        </div>
-      </article>
-
-      <article class="stat-card stat-active">
-        <div>
-          <p>Active</p>
-          <strong>{{ activeCount() }}</strong>
-        </div>
-      </article>
-
-      <article class="stat-card stat-done">
-        <div>
-          <p>Completed</p>
-          <strong>{{ completedCount() }}</strong>
-        </div>
-      </article>
-      <progress [value]="completedCount()" [max]="tasks().length"></progress>
-    </section>
-
-    <section class="composer">
-      <input
-        #taskInput
-        type="text"
-        placeholder="Add new task..."
-        aria-label="New task title"
-        [value]="newTask()"
-        (input)="newTask.set(taskInput.value)"
-        (keyup.enter)="addTask()"
-      />
-
-      <input
-        #dateInput
-        class="date-input"
-        type="date"
-        [value]="newDate()"
-        (input)="setNewDate(dateInput.value)"
-        aria-label="Due date (optional)"
-      />
-
-    <input
-      #timeInput
-      class="time-input"
-      type="time"
-      [value]="newTime()"
-      [disabled]="!newDate()"
-      (input)="newTime.set(timeInput.value)"
-      aria-label="Due time (optional)"
-    />
-      <button class="add-button" (click)="addTask()">
-        <span>+</span> Add</button>
-    </section>
-
-    <nav class="filters" aria-label="Task filter">
-      <button
-        [class.active]="filter() === 'all'"
-        (click)="filter.set('all')"
-      >All</button>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="#!" aria-label="TaskFlow home">
+        <span class="brand-mark"><svg lucideCheck [strokeWidth]="2.5"></svg></span>
+        TaskFlow
+      </a>
 
       <button
-        [class.active]="filter() === 'active'"
-        (click)="filter.set('active')"
-      >Active</button>
+        class="theme-toggle"
+        type="button"
+        (click)="toggleTheme()"
+        [attr.aria-label]="isDarkMode() ? 'Switch to light theme' : 'Switch to dark theme'"
+      >
+        @if (isDarkMode()) {
+          <svg lucideSun></svg> Light
+        } @else {
+          <svg lucideMoon></svg> Dark
+        }
+      </button>
+    </header>
 
-      <button
-        [class.active]="filter() === 'completed'"
-        (click)="filter.set('completed')"
-      >Completed</button>
-    </nav>
+    <main>
+      <section class="day">
+        <p class="day-weekday">{{ now() | date: 'EEEE' }}</p>
+        <h1>{{ now() | date: 'MMMM d' }}</h1>
 
-    <section class="task-panel">
-     @for (task of filteredTasks(); track task.id) {
-  <article class="task-row" [class.task-done]="task.completed">
-    <input
-      class="task-checkbox"
-      type="checkbox"
-      [checked]="task.completed"
-      (change)="toggleTask(task.id)"
-      [attr.aria-label]="'Complete: ' + task.title"
-    />
+        <p class="day-summary">
+          @if (tasks().length) {
+            <strong>{{ completedCount() }}</strong> of {{ tasks().length }} done
+          } @else {
+            Nothing planned yet
+          }
+        </p>
+        <progress
+          [value]="completedCount()"
+          [max]="tasks().length || 1"
+          aria-label="Completed tasks"
+        ></progress>
+      </section>
 
-    @if (editingId() === task.id) {
-  <div class="edit-form">
-    <input
-      #editInput
-      appAutofocus
-      class="edit-input"
-      type="text"
-      [value]="editTitle()"
-      (input)="editTitle.set(editInput.value)"
-      (keydown.enter)="saveEdit()"
-      (keydown.escape)="cancelEdit()"
-      aria-label="Edit task title"
-    />
+      <section class="composer" aria-label="New task">
+        <input
+          #taskInput
+          class="composer-title"
+          type="text"
+          placeholder="Add a task"
+          aria-label="New task title"
+          [value]="newTask()"
+          (input)="newTask.set(taskInput.value)"
+          (keyup.enter)="addTask()"
+        />
 
-    <input
-      #editDateInput
-      class="date-input"
-      type="date"
-      [value]="editDate()"
-      (input)="setEditDate(editDateInput.value)"
-      (keydown.enter)="saveEdit()"
-      (keydown.escape)="cancelEdit()"
-      aria-label="Edit due date"
-    />
+        <div class="composer-row">
+          <input
+            #dateInput
+            class="field"
+            type="date"
+            [value]="newDate()"
+            (input)="setNewDate(dateInput.value)"
+            (keydown.enter)="addTask()"
+            aria-label="Due date (optional)"
+          />
+          <input
+            #timeInput
+            class="field"
+            type="time"
+            [value]="newTime()"
+            [disabled]="!newDate()"
+            (input)="newTime.set(timeInput.value)"
+            (keydown.enter)="addTask()"
+            aria-label="Due time (optional)"
+          />
+          <button class="primary add-button" type="button" (click)="addTask()">
+            <svg lucidePlus></svg> Add task
+          </button>
+        </div>
+      </section>
 
-    <input
-      #editTimeInput
-      class="time-input"
-      type="time"
-      [value]="editTime()"
-      [disabled]="!editDate()"
-      (input)="editTime.set(editTimeInput.value)"
-      (keydown.enter)="saveEdit()"
-      (keydown.escape)="cancelEdit()"
-      aria-label="Edit due time"
-    />
+      <nav class="filters" aria-label="Task filter">
+        <button
+          type="button"
+          [class.active]="filter() === 'all'"
+          [attr.aria-pressed]="filter() === 'all'"
+          (click)="filter.set('all')"
+        >
+          All <span>{{ tasks().length }}</span>
+        </button>
+        <button
+          type="button"
+          [class.active]="filter() === 'active'"
+          [attr.aria-pressed]="filter() === 'active'"
+          (click)="filter.set('active')"
+        >
+          Active <span>{{ activeCount() }}</span>
+        </button>
+        <button
+          type="button"
+          [class.active]="filter() === 'completed'"
+          [attr.aria-pressed]="filter() === 'completed'"
+          (click)="filter.set('completed')"
+        >
+          Completed <span>{{ completedCount() }}</span>
+        </button>
+      </nav>
 
-    <button class="save-button" (click)="saveEdit()">Save</button>
-    <button class="cancel-button" (click)="cancelEdit()">Cancel</button>
+      <section class="task-panel" aria-label="Tasks">
+        @for (task of filteredTasks(); track task.id) {
+          <article class="task-row" [class.task-done]="task.completed">
+            <input
+              class="task-checkbox"
+              type="checkbox"
+              [checked]="task.completed"
+              (change)="toggleTask(task.id)"
+              [attr.aria-label]="'Complete: ' + task.title"
+            />
+
+            @if (editingId() === task.id) {
+              <div class="edit-form">
+                <input
+                  #editInput
+                  appAutofocus
+                  class="edit-input"
+                  type="text"
+                  [value]="editTitle()"
+                  (input)="editTitle.set(editInput.value)"
+                  (keydown.enter)="saveEdit()"
+                  (keydown.escape)="cancelEdit()"
+                  aria-label="Edit task title"
+                />
+                <input
+                  #editDateInput
+                  class="field"
+                  type="date"
+                  [value]="editDate()"
+                  (input)="setEditDate(editDateInput.value)"
+                  (keydown.enter)="saveEdit()"
+                  (keydown.escape)="cancelEdit()"
+                  aria-label="Edit due date"
+                />
+                <input
+                  #editTimeInput
+                  class="field"
+                  type="time"
+                  [value]="editTime()"
+                  [disabled]="!editDate()"
+                  (input)="editTime.set(editTimeInput.value)"
+                  (keydown.enter)="saveEdit()"
+                  (keydown.escape)="cancelEdit()"
+                  aria-label="Edit due time"
+                />
+                <button
+                  class="primary save-button"
+                  type="button"
+                  [disabled]="!editTitle().trim()"
+                  (click)="saveEdit()"
+                >
+                  Save
+                </button>
+                <button class="cancel-button" type="button" (click)="cancelEdit()">Cancel</button>
+              </div>
+            } @else {
+              <div class="task-when" [class.overdue]="isOverdue(task)">
+                @if (task.dueDate) {
+                  <span>{{ task.dueDate | date: 'MMM d' }}</span>
+                  @if ((task.dueDate | date: 'y') !== (now() | date: 'y')) {
+                    <span class="sub">{{ task.dueDate | date: 'y' }}</span>
+                  }
+                  @if (task.dueTime) {
+                    <span class="sub">{{ task.dueTime }}</span>
+                  }
+                  @if (isOverdue(task)) {
+                    <span class="sub">Overdue</span>
+                  }
+                } @else {
+                  <span class="sub" aria-hidden="true">—</span>
+                }
+              </div>
+
+              <span class="task-title">{{ task.title }}</span>
+
+              <div class="task-actions">
+                <button
+                  class="icon-button"
+                  type="button"
+                  (click)="startEdit(task)"
+                  [attr.aria-label]="'Edit: ' + task.title"
+                  title="Edit task"
+                >
+                  <svg lucidePencil></svg>
+                </button>
+                <button
+                  class="icon-button delete-button"
+                  type="button"
+                  (click)="removeTask(task.id)"
+                  [attr.aria-label]="'Delete: ' + task.title"
+                  title="Delete task"
+                >
+                  <svg lucideX></svg>
+                </button>
+              </div>
+            }
+          </article>
+        } @empty {
+          <div class="empty-state">
+            <svg lucideInbox [size]="24"></svg>
+            @if (!tasks().length) {
+              <h2>No tasks yet</h2>
+              <p>Write your first one above</p>
+            } @else if (filter() === 'active') {
+              <h2>Nothing left to do</h2>
+              <p>Every task on the list is done</p>
+            } @else {
+              <h2>Nothing completed yet</h2>
+              <p>Finished tasks will show up here</p>
+            }
+          </div>
+        }
+      </section>
+    </main>
   </div>
-} @else {
-  <div class="task-main">
-    <span class="task-title">{{ task.title }}</span>
 
-      @if (task.dueDate) {
-        <span class="task-due" [class.overdue]="isOverdue(task)">
-          <span aria-hidden="true">📅</span>
-          {{ task.dueDate | date: 'MMM d, y' }}
-          @if (task.dueTime) { · {{ task.dueTime }} }
-          @if (isOverdue(task)) { · Overdue }
-        </span>
-      }
-    </div>
-
-    <span class="task-status">
-      {{ task.completed ? 'Done' : 'In the process' }}
-    </span>
-
-    <button
-      class="edit-button"
-      (click)="startEdit(task)"
-      [attr.aria-label]="'Edit: ' + task.title"
-      title="Edit task"
-    >✎</button>
-
-    <button
-      class="delete-button"
-      (click)="removeTask(task.id)"
-      [attr.aria-label]="'Delete: ' + task.title"
-      title="Delete task"
-    >x</button>
-  }
-  </article>
-} @empty {
-        <div class="empty-state">
-          <span class="empty-icon">✳</span>
-          <h2>Empty list!</h2>
-          <p>Add your first task and start moving toward your goals.</p>
-        </div>
-      }
-    </section>
-
-    <footer class="app-footer">
-      Made with focus <span>♥</span> and a little creativity.
-    </footer>
-  </main>
+  <!-- блок всегда на странице, чтобы экранный диктор объявил сообщение -->
+  <div class="toast-area" role="status">
+    @if (removed(); as last) {
+      <div class="toast">
+        <span>Deleted “{{ last.task.title }}”</span>
+        <button type="button" (click)="undoRemove()">Undo</button>
+      </div>
+    }
+  </div>
 </div>

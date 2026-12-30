@@ -2,10 +2,25 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>MyAngularApp</title>
+  <title>TaskFlow</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/x-icon" href="favicon.ico" sizes="32x32">
+
+  <!-- тёмный фон, пока Angular не загрузился и my-app ещё пустой -->
+  <style>
+    html.dark:has(my-app:empty) {
+      color-scheme: dark;
+      background: #141415;
+    }
+  </style>
+  <!-- обычный скрипт: выполняется раньше Angular -->
+  <script>
+    if (localStorage.getItem('theme') === 'dark') {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
 </head>
 <body>
   <my-app></my-app>
