@@ -76,6 +76,43 @@ describe('App', () => {
     expect(new Set(app.tasks().map((t) => t.id)).size).toBe(2);
   });
 
+  it('does not add a task with a date too far away', () => {
+    const { app } = create();
+    app.newTask.set('Покушать');
+
+    for (const date of ['2250-12-19', '20266-12-19', '2037-01-01']) {
+      app.newDate.set(date);
+      app.addTask();
+    }
+    expect(app.tasks()).toEqual([]);
+
+    app.newDate.set('2036-12-31');
+    app.addTask();
+    expect(app.tasks().length).toBe(1);
+  });
+
+  it('does not save an edit with a date too far away', () => {
+    store([task(1)]);
+    const { app } = create();
+
+    app.startEdit(app.tasks()[0]);
+    app.editDate.set('2250-12-19');
+    app.saveEdit();
+
+    expect(app.tasks()).toEqual([task(1)]);
+    expect(app.editingId()).toBe(1);
+  });
+
+  it('explains why the date is not accepted', () => {
+    const { fixture, app } = create();
+    const page: HTMLElement = fixture.nativeElement;
+
+    app.setNewDate('2250-12-19');
+    TestBed.tick();
+
+    expect(page.querySelector('.date-error')?.textContent).toContain('Dec 31, 2036');
+  });
+
   it('knows which tasks are overdue', () => {
     const { app } = create();
     const overdue = (extra: Partial<Task>) => app.isOverdue(task(1, extra));

@@ -57,6 +57,7 @@
             class="field"
             type="date"
             [value]="newDate()"
+            [max]="maxDate"
             (input)="setNewDate(dateInput.value)"
             (keydown.enter)="addTask()"
             aria-label="Due date (optional)"
@@ -74,6 +75,9 @@
           <button class="primary add-button" type="button" (click)="addTask()">
             <svg lucidePlus></svg> Add task
           </button>
+          @if (!isDateAllowed(newDate())) {
+            <p class="date-error" role="alert">Pick a date up to {{ maxDate | date: 'MMM d, y' }}</p>
+          }
         </div>
       </section>
 
@@ -134,6 +138,7 @@
                   type="date"
                   [value]="editDate()"
                   (input)="setEditDate(editDateInput.value)"
+                  [max]="maxDate"
                   (keydown.enter)="saveEdit()"
                   (keydown.escape)="cancelEdit()"
                   aria-label="Edit due date"
@@ -158,6 +163,11 @@
                   Save
                 </button>
                 <button class="cancel-button" type="button" (click)="cancelEdit()">Cancel</button>
+                @if (!isDateAllowed(editDate())) {
+                  <p class="date-error" role="alert">
+                    Pick a date up to {{ maxDate | date: 'MMM d, y' }}
+                  </p>
+                }
               </div>
             } @else {
               <div class="task-when" [class.overdue]="isOverdue(task)">

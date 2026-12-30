@@ -141,3 +141,14 @@ button:active {
   font-weight: 600;
   text-decoration: underline;
 }
+
+/* ---------- Слишком далёкая дата ---------- */
+.app-shell .field:out-of-range {
+  border-color: var(--danger);
+}
+
+.date-error {
+  flex: 1 1 100%;
+  color: var(--danger);
+  font-size: 12px;
+}

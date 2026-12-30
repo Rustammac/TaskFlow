@@ -70,6 +70,7 @@ export class App {
   private undoTimer?: ReturnType<typeof setTimeout>;
 
   now = signal(new Date());
+  maxDate = `${new Date().getFullYear() + 10}-12-31`;
   isDarkMode = signal(loadDarkMode());
   filter = signal<'all' | 'active' | 'completed'>('all');
 
@@ -99,7 +100,7 @@ export class App {
   addTask(): void {
     const title = this.newTask().trim();
 
-    if (!title) {
+    if (!title || !this.isDateAllowed(this.newDate())) {
       return;
     }
 
@@ -173,7 +174,7 @@ export class App {
     const dueDate = this.editDate() || undefined;
     const dueTime = this.editTime() || undefined;
 
-    if (id === null || !title) {
+    if (id === null || !title || !this.isDateAllowed(this.editDate())) {
       return;
     }
 
@@ -203,6 +204,17 @@ export class App {
     if (!value) {
       this.editTime.set('');
     }
+  }
+
+  isDateAllowed(date: string): boolean {
+    // срок необязателен
+    if (!date) {
+      return true;
+    }
+
+    const maxDate = new Date(this.maxDate);
+    const inputDate = new Date(date);
+    return inputDate <= maxDate;
   }
 
   isOverdue(task: Task): boolean {
